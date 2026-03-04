@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        .clock { font-size: 2em; }
+    </style>
+</head>
+<body>
+    <div class="clock" id="clock"></div>
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const utc = now.toUTCString().slice(17, 25);
+            const est = new Date(now.toLocaleString('en-US', { timeZone: 'America/New_York' })).toLocaleTimeString();
+            const pst = new Date(now.toLocaleString('en-US', { timeZone: 'America/Los_Angeles' })).toLocaleTimeString();
+            const cst = new Date(now.toLocaleString('en-US', { timeZone: 'America/Chicago' })).toLocaleTimeString();
+            document.getElementById('clock').innerHTML = `<div>UTC: ${utc}</div><div>EST: ${est}</div><div>PST: ${pst}</div><div>CST: ${cst}</div>`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>
